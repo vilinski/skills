@@ -1,0 +1,20 @@
+{
+  "name": "vilinski-skills",
+  "interface": {
+    "displayName": "Vilinski Skills"
+  },
+  "plugins": [
+    {
+      "name": "ste100",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ste100"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

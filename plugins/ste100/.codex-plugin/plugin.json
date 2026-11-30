@@ -1,0 +1,34 @@
+{
+  "name": "ste100",
+  "version": "1.0.0",
+  "description": "Controlled, simple technical language after ASD-STE100 for English, German and Russian",
+  "author": {
+    "name": "Andreas Vilinski"
+  },
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "documentation",
+    "ste100",
+    "simplified-technical-english",
+    "plain-language",
+    "german",
+    "russian"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "STE100",
+    "shortDescription": "Simple technical writing: English, German, Russian",
+    "longDescription": "Write and review documentation, reports, UI text, error messages and questions in controlled, simple technical language after ASD-STE100, with one rule set for English, German and Russian.",
+    "developerName": "Andreas Vilinski",
+    "category": "Productivity",
+    "capabilities": [
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Rewrite this README in simple technical language",
+      "Review this error message after STE100",
+      "Make this specification shorter and clearer"
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+# Checks, versions and publishes the plugins in plugins/.
+#
+# The CI is off. Each job runs only when the repository variable CI_ENABLED is "true".
+# README.md, section "Turn on the CI", gives the steps.
+#
+# When the CI is on:
+# 1. A push to main or a pull request: the job "check" checks the marketplace.
+# 2. A push to main: release-please opens or updates one release pull request. The pull request
+#    sets the new version and the changelog of each changed plugin.
+# 3. A merge of the release pull request: release-please makes a tag and a GitHub release for each
+#    changed plugin. The job "publish" attaches the zip file of each skill to the release.
+name: release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: vars.CI_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check names, versions and marketplace entries
+        run: node scripts/check.mjs
+
+  release-please:
+    needs: check
+    if: vars.CI_ENABLED == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      paths_released: ${{ steps.release.outputs.paths_released }}
+    steps:
+      - id: release
+        uses: googleapis/release-please-action@v5
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  publish:
+    needs: release-please
+    if: >-
+      vars.CI_ENABLED == 'true'
+      && needs.release-please.outputs.paths_released != ''
+      && needs.release-please.outputs.paths_released != '[]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    strategy:
+      matrix:
+        plugin_dir: ${{ fromJSON(needs.release-please.outputs.paths_released) }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Make the zip files
+        env:
+          PLUGIN_DIR: ${{ matrix.plugin_dir }}
+        run: scripts/build-zip.sh "$PLUGIN_DIR"
+      - name: Attach the zip files to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLUGIN_DIR: ${{ matrix.plugin_dir }}
+        run: |
+          name=$(jq -r .name "$PLUGIN_DIR/.claude-plugin/plugin.json")
+          version=$(jq -r .version "$PLUGIN_DIR/.claude-plugin/plugin.json")
+          gh release upload "$name-v$version" dist/*.zip --clobber
