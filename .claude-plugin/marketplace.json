@@ -1,0 +1,14 @@
+{
+  "name": "vilinski-skills",
+  "description": "Agent skills for Claude Code and Codex",
+  "owner": {
+    "name": "Andreas Vilinski"
+  },
+  "plugins": [
+    {
+      "name": "ste100",
+      "source": "./plugins/ste100",
+      "description": "Controlled, simple technical language after ASD-STE100 for English, German and Russian"
+    }
+  ]
+}
