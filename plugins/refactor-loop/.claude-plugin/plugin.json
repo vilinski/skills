@@ -1,0 +1,17 @@
+{
+  "name": "refactor-loop",
+  "version": "0.1.0",
+  "description": "Find the big structural problems of a codebase, record them as issues in the repository, and solve one issue in each /goal run",
+  "author": {
+    "name": "Andreas Vilinski"
+  },
+  "license": "MIT",
+  "keywords": [
+    "refactoring",
+    "architecture",
+    "goal",
+    "issues",
+    "project-memory",
+    "code-quality"
+  ]
+}
