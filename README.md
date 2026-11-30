@@ -11,8 +11,6 @@ the marketplace is `vilinski`.
 
 ## Install
 
-The repository is private. Git must have access to it, for example through `gh auth login`.
-
 Claude Code:
 
 ```
