@@ -9,6 +9,11 @@
       "name": "ste100",
       "source": "./plugins/ste100",
       "description": "Controlled, simple technical language after ASD-STE100 for English, German and Russian"
+    },
+    {
+      "name": "refactor-loop",
+      "source": "./plugins/refactor-loop",
+      "description": "Find the big structural problems of a codebase, record them as issues in the repository, and solve one issue in each /goal run"
     }
   ]
 }
