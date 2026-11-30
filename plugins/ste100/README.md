@@ -1,6 +1,6 @@
 # ste100
 
-A writing skill for Claude Code and Codex. The agent writes and reviews text for people in controlled, simple
+A skill for Claude Code and Codex. With it, the agent writes and reviews text for people in controlled, simple
 technical language after ASD-STE100 (Simplified Technical English). One rule set applies to English, German and
 Russian.
 
@@ -47,8 +47,8 @@ language. In a conversation, use the soft level.
 
 ## Versions
 
-The CI of the repository makes each new version from the commit messages. The
-[README of the repository](../../README.md) describes the steps. `CHANGELOG.md` lists the changes.
+The CI of the repository makes each new version from the commit messages.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) describes the steps. `CHANGELOG.md` lists the changes.
 
 ## License
 
