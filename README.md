@@ -8,6 +8,7 @@ the marketplace is `vilinski`.
 | Plugin | Content |
 |---|---|
 | [`ste100`](plugins/ste100/README.md) | Controlled, simple technical language after ASD-STE100 for English, German and Russian |
+| [`refactor-loop`](plugins/refactor-loop/README.md) | Find the big structural problems of a codebase, record them as issues in the repository, and solve one issue in each `/goal` run |
 
 ## Install for Claude Code and Codex with one command
 

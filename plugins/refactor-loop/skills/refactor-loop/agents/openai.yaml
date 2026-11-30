@@ -1,0 +1,6 @@
+interface:
+  display_name: "Refactor loop"
+  short_description: "Find big structural problems and solve one issue per /goal run"
+  default_prompt: "Use $refactor-loop to analyze this repository for big structural problems."
+policy:
+  allow_implicit_invocation: false

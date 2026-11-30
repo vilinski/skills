@@ -1,0 +1,34 @@
+{
+  "name": "refactor-loop",
+  "version": "0.1.0",
+  "description": "Find the big structural problems of a codebase, record them as issues in the repository, and solve one issue in each /goal run",
+  "author": {
+    "name": "Andreas Vilinski"
+  },
+  "license": "MIT",
+  "keywords": [
+    "refactoring",
+    "architecture",
+    "goal",
+    "issues",
+    "project-memory",
+    "code-quality"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Refactor loop",
+    "shortDescription": "Find big structural problems and solve one issue per /goal run",
+    "longDescription": "Find the big problems in the structure of a codebase, record each problem as an issue file in docs/memory/issues, and make the /goal text that solves one issue in each run.",
+    "developerName": "Andreas Vilinski",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Analyze this repository for big structural problems",
+      "Show the open refactoring issues",
+      "Make the /goal text for issue p-0001"
+    ]
+  }
+}
