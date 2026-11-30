@@ -64,14 +64,9 @@ codex plugin marketplace upgrade
 
 ## Install in claude.ai
 
-Download the zip file of the skill from the GitHub release of the plugin, for example `ste100-v1.0.1`. Upload
-the zip file in the skill settings. Before the first release, clone this repository and make the zip file. The
-script writes it to `dist/`:
-
-```
-scripts/build-zip.sh \
-  plugins/ste100
-```
+Download the zip file of the skill from the latest
+[release of the plugin](https://github.com/vilinski/skills/releases), for example `ste100-1.0.0.zip` in `ste100-v1.0.0`.
+Upload the zip file in the skill settings.
 
 ## Contribute
 
