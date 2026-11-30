@@ -7,7 +7,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 
 msg="${1:-The orchestrator says: continue your task from where you stopped. Do not repeat finished work.}"
 workers_json | jq -r '.[] | "\(.id) \(.name)"' | while read -r id name; do
-  agtermctl session type "$msg" --target "$id" >/dev/null
-  agtermctl session type $'\r' --target "$id" >/dev/null
+  agt session type "$msg" --target "$id" >/dev/null
+  agt session type $'\r' --target "$id" >/dev/null
   echo "woke $name"
 done

@@ -39,11 +39,15 @@ The owner decides the mode.
 | `.worktrees/<name>/` | The worktree of 1 worker, on the branch `feat/<name>` |
 | `.git/agterm-orchestrator/tasks/` | The task files that the orchestrator writes |
 | `.git/agterm-orchestrator/briefs/` | The first prompt of each session: the worker brief and the task |
+| `.git/agterm-orchestrator/workers/<name>` | The session id of 1 worker. The scripts find the workers through these files. |
+| `.git/agterm-orchestrator/mailbox` | The mailbox address of the current orchestrator. Each worker reads it before each report. |
+| `.git/agterm-orchestrator/settings` | The branch prefix and the agent options, for the next orchestrator |
 | `.git/agterm-orchestrator/state.md` | The handoff of the orchestrator |
 
 The scripts add `/.worktrees/` to `.git/info/exclude`.
 Nothing in `.git/agterm-orchestrator/` is committed.
 `AGTERM_ORCH_BRANCH_PREFIX` replaces the branch prefix `feat/`.
+The scripts save this value and the agent options in `settings`.
 
 ## Scripts
 
@@ -58,7 +62,8 @@ Run them in the orchestrator session, in the main checkout or in a worktree of i
 | `wake.sh [message]` | Types a message into each worker, for example after a usage limit reset. |
 | `close.sh <name>` | Closes 1 worker session. The worktree and the branch stay. |
 | `cleanup.sh [--yes]` | Removes each worker whose pull request is merged: the session, the worktree, the local and the remote branch. Without `--yes`, it only prints what it would do. |
-| `orchestrator.sh [--agent claude\|codex]` | Starts a new orchestrator session in the main checkout. The new session reads `state.md` first. |
+| `orchestrator.sh [--agent claude\|codex]` | Hands over to a new orchestrator session in the main checkout. It moves the workers under the new session, writes its address to the mailbox file, and forwards the waiting mail. The new session reads `state.md` first. |
+| `orchestrator.sh --drain [--wait <seconds>]` | Forwards the mail that still comes to the old mailbox. Exits 0 when no worker is in a turn or waits for an answer. |
 
 `AGTERM_ORCH_CLAUDE_ARGS` and `AGTERM_ORCH_CODEX_ARGS` add options to the agent command of a new session, for example a permission mode.
 
@@ -73,7 +78,7 @@ Run them in the orchestrator session, in the main checkout or in a worktree of i
    Keep it in `.git/agterm-orchestrator/tasks/`.
 4. Start each worker with `start.sh`.
 5. Wait for the reports of the workers.
-   A worker reports with `agtermctl msg send` to the mailbox of the orchestrator.
+   A worker reports with `agtermctl msg send` to the address in the mailbox file.
    A mailbox hook can show the message as a prompt.
    Without such a hook, read the mailbox with `agtermctl msg read --ack`.
 6. Answer the questions of the workers.
@@ -102,7 +107,9 @@ Run them in the orchestrator session, in the main checkout or in a worktree of i
 - A worker that a usage limit stopped does not continue by itself.
   After the reset, run `wake.sh`.
 - Before the context of the orchestrator is full, write `state.md`: the commit of the default branch, the running workers, the open pull requests and the open decisions.
-  Then start the next orchestrator with `orchestrator.sh`, and close this session when the new one runs.
+  Then run `orchestrator.sh`, and run `orchestrator.sh --drain` until it exits 0.
+  Close this session only then: mail in agterm lives in the pane and goes with it.
+  The script sees a running turn only when the agterm agent hooks set the session status.
 
 ## Workers
 

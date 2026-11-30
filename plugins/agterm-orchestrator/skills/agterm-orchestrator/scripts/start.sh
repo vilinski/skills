@@ -45,7 +45,7 @@ brief="$STATE/briefs/$name.md"
   echo "- Worktree: $wt"
   echo "- Branch: $br"
   echo "- Main checkout: $ROOT"
-  echo "- Orchestrator mailbox: $ORCH:left"
+  echo "- Mailbox file: $MAILBOX_FILE"
   if [ "$resume" = 1 ]; then
     echo "- Resume: an earlier session stopped in this worktree. Read git log and git status first. Do not repeat finished work."
   fi
@@ -53,7 +53,11 @@ brief="$STATE/briefs/$name.md"
   cat "$task"
 } > "$brief"
 
+save_settings
+echo "$ORCH_MAILBOX" > "$MAILBOX_FILE"
 launcher=$(write_launcher "$name" "$agent" "$brief")
-agtermctl session new --parent "$ORCH" --cwd "$wt" --name "$name" --no-select --wait \
-  --command "/bin/sh $(sq "$launcher")" >/dev/null
+id=$(agt session new --parent "$ORCH" --cwd "$wt" --name "$name" --no-select --wait \
+  --command "/bin/sh $(sq "$launcher")" --json | jq -r '.result.id')
+[ -n "$id" ] && [ "$id" != null ] || die "agterm did not create the session"
+echo "$id" > "$STATE/workers/$name"
 echo "started $name ($agent) in $wt on branch $br"
