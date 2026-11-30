@@ -1,7 +1,7 @@
 # skills
 
 Agent skills for Claude Code and Codex. This repository is a plugin marketplace for both tools. The name of
-the marketplace is `vilinski-skills`.
+the marketplace is `vilinski`.
 
 ## Plugins
 
@@ -19,7 +19,7 @@ Claude Code:
 claude plugin marketplace add \
   vilinski/skills
 claude plugin install \
-  ste100@vilinski-skills
+  ste100@vilinski
 ```
 
 Codex:
@@ -28,7 +28,7 @@ Codex:
 codex plugin marketplace add \
   vilinski/skills
 codex plugin add \
-  ste100@vilinski-skills
+  ste100@vilinski
 ```
 
 claude.ai: download the zip file of the skill from the GitHub release of the plugin, for example
@@ -40,11 +40,38 @@ scripts/build-zip.sh \
   plugins/ste100
 ```
 
+## Install for Claude Code and Codex with one command
+
+The [skills CLI](https://github.com/vercel-labs/skills) installs a skill one time for several agents. It puts
+the skill into `~/.agents/skills/ste100` and makes a symlink to it in `~/.claude/skills/`. Codex reads
+`~/.agents/skills/` directly and needs no symlink.
+
+```
+npx skills add \
+  vilinski/skills \
+  --skill ste100 \
+  --global \
+  --agent claude-code \
+  --agent codex \
+  --yes
+```
+
+To get a new version:
+
+```
+npx skills \
+  update
+```
+
+Use one method on one computer: the plugins or the skills CLI. Two methods give two copies of the skill.
+
+## Update the plugins
+
 To get a new version, update the marketplace:
 
 ```
 claude plugin marketplace update \
-  vilinski-skills
+  vilinski
 codex plugin marketplace upgrade
 ```
 
