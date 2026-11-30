@@ -36,6 +36,23 @@
           "jsonpath": "$.version"
         }
       ]
+    },
+    "plugins/agterm-orchestrator": {
+      "component": "agterm-orchestrator",
+      "package-name": "agterm-orchestrator",
+      "changelog-path": "CHANGELOG.md",
+      "extra-files": [
+        {
+          "type": "json",
+          "path": ".claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": ".codex-plugin/plugin.json",
+          "jsonpath": "$.version"
+        }
+      ]
     }
   }
 }

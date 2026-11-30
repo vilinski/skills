@@ -1,0 +1,34 @@
+{
+  "name": "agterm-orchestrator",
+  "version": "0.0.0",
+  "description": "Run several coding agents in parallel in agterm: one worker session per task, in its own git worktree, with a revmux review before the pull request",
+  "author": {
+    "name": "Andreas Vilinski"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agterm",
+    "orchestration",
+    "worktrees",
+    "parallel",
+    "agents",
+    "revmux"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "agterm orchestrator",
+    "shortDescription": "Run one coding agent per task in parallel agterm sessions",
+    "longDescription": "An orchestrator session splits work into tasks and starts one worker session per task in agterm, each in its own git worktree. Workers implement, simplify, review with revmux, open a pull request and report back. After the merge, one script removes the session, the worktree and the branches.",
+    "developerName": "Andreas Vilinski",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use $agterm-orchestrator to start workers for the open issues",
+      "Use $agterm-orchestrator to list the running workers",
+      "Use $agterm-orchestrator to clean up the merged workers"
+    ]
+  }
+}

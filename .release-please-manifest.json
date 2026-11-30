@@ -1,4 +1,5 @@
 {
   "plugins/ste100": "1.0.0",
-  "plugins/refactor-loop": "0.1.0"
+  "plugins/refactor-loop": "0.1.0",
+  "plugins/agterm-orchestrator": "0.0.0"
 }
