@@ -22,7 +22,7 @@ not an official standard.
 
 ## Install
 
-This plugin is part of the marketplace `vilinski-skills` in the repository `vilinski/skills`. The
+This plugin is part of the marketplace `vilinski` in the repository `vilinski/skills`. The
 [README of the repository](../../README.md) gives the steps for Claude Code, Codex and claude.ai.
 
 In Claude Code 2.1.275 or later, one command in the chat adds the marketplace and installs the plugin:
