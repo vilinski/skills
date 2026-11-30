@@ -106,11 +106,13 @@ When the CI is on, a release goes like this:
    the release.
 5. Claude Code and Codex get the new version at the next update of the marketplace.
 
-### Turn on the CI
+### Turn the CI on or off
 
-The CI is off. Each job in `.github/workflows/release.yml` runs only when the repository variable
-`CI_ENABLED` is `true`. This variable does not exist yet. When you push, GitHub shows a run with all jobs
-skipped.
+The CI is on. Each job in `.github/workflows/release.yml` runs only when the repository variable
+`CI_ENABLED` is `true`. The first release, `ste100-v1.0.0`, was made by hand. It is the start point for
+release-please.
+
+To turn the CI on in a new copy of this repository:
 
 1. Let GitHub Actions open pull requests. release-please needs this for the release pull request.
 

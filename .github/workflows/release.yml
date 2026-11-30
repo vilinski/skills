@@ -1,9 +1,8 @@
 # Checks, versions and publishes the plugins in plugins/.
 #
-# The CI is off. Each job runs only when the repository variable CI_ENABLED is "true".
-# README.md, section "Turn on the CI", gives the steps.
+# Each job runs only when the repository variable CI_ENABLED is "true".
+# CONTRIBUTING.md, section "Turn the CI on or off", gives the steps.
 #
-# When the CI is on:
 # 1. A push to main or a pull request: the job "check" checks the marketplace.
 # 2. A push to main: release-please opens or updates one release pull request. The pull request
 #    sets the new version and the changelog of each changed plugin.
