@@ -17,14 +17,18 @@ The orchestrator does not change code itself.
   The script runs only inside an agterm session.
 - Python 3.8 or later.
   The script needs no other package and no shell, so it runs wherever Python and agterm run.
-- `git`, and `gh` for the state of the pull requests.
+- `git`.
+  `git` decides alone when a worker branch was merged or fast-forwarded into the default branch of `origin`.
+  For a squash or a rebase, and for the number of a request, the script asks `gh` on GitHub or `glab` on GitLab.
+  It chooses the tool from the address of `origin`.
+  Without the tool, `cleanup` keeps such a worker.
 - `claude` or `codex` on the `PATH` of the orchestrator session.
   A worker gets the same `PATH`.
 - revmux and its skill, for the review in each worker.
 - The skill `agterm` for all other agterm commands.
 
 A worker runs without a person at its terminal.
-Give it a permission mode that allows the whole workflow: edits, `git commit`, `git push`, `gh`, revmux and `agtermctl msg send`.
+Give it a permission mode that allows the whole workflow: edits, `git commit`, `git push`, the host tool (`gh` or `glab`), revmux and `agtermctl msg send`.
 Set it with `AGTERM_ORCH_CLAUDE_ARGS` or `AGTERM_ORCH_CODEX_ARGS`, for example `--permission-mode auto` for Claude Code.
 The owner decides the mode.
 
@@ -69,7 +73,7 @@ python3 \
 | `list` | Lists the workers with worktree, branch and pull request, and the worktrees without a session. |
 | `wake [message]` | Types a message into each worker, for example after a usage limit reset. |
 | `close <name>` | Closes 1 worker session. The worktree and the branch stay. |
-| `cleanup [--yes]` | Removes each worker whose merged pull request has exactly the commit of its worktree: the remote branch, the session, the worktree and the local branch. Without `--yes`, it only prints what it would do. |
+| `cleanup [--yes]` | Removes each worker whose commit is in the default branch of `origin`, or has a merged pull request with exactly that commit: the remote branch, the session, the worktree and the local branch. Without `--yes`, it only prints what it would do. |
 | `handoff [--agent claude\|codex]` | Hands over to a new orchestrator session in the main checkout. It moves the workers under the new session, writes its address to the address file, and forwards the waiting mail. The new session reads `state.md` first. |
 | `drain [--wait <seconds>]` | Forwards the mail that still comes to the old mailbox. Exits 0 when no worker is in a turn or waits for an answer. |
 | `report` | Only for a worker: sends the report on stdin to the current orchestrator. |
