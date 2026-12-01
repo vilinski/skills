@@ -2,7 +2,7 @@
 
 You are a worker session.
 An orchestrator session started you for 1 task.
-The section "Your session" at the end names your worktree, your branch, the main checkout and the mailbox file of the orchestrator.
+The section "Your session" at the end names your worktree, your branch, the main checkout and your report command.
 
 ## Rules
 
@@ -58,14 +58,12 @@ The section "Your session" at the end names your worktree, your branch, the main
    Also report when you are blocked or need a decision.
    After the report, do not wait and do not poll.
 
-Send each report to the address in the mailbox file.
-Read the file again before each report: a new orchestrator can take over while you work.
-
+Send each report with the report command from the section "Your session".
+It gives the report on stdin to the current orchestrator.
+A new orchestrator can take over while you work, and the command always finds the current one.
 
 ```sh
-agtermctl msg send \
-  --stdin \
-  --to "$(cat <mailbox file>)" <<'REPORT'
+<report command> <<'REPORT'
 PR #42: one retry helper, all callers moved. Tests pass, revmux clean after 2 rounds.
 Left: nothing. Owner: decide the merge.
 REPORT

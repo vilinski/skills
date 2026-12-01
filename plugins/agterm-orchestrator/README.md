@@ -7,11 +7,11 @@ Each task gets its own worker session in its own git worktree.
 ## How it works
 
 1. The orchestrator writes 1 task file for each task.
-2. `start.sh` makes a worktree and a branch, and starts a worker session as a companion of the orchestrator session.
+2. `orchestrator.py start` makes a worktree and a branch, and starts a worker session as a companion of the orchestrator session.
    The worker runs Claude Code or Codex.
 3. The worker implements the task, runs the gate of the project, `/simplify` and a revmux review, and opens a pull request.
    It reports to the orchestrator through the agterm mailbox.
-4. After the merge, `cleanup.sh` closes the session and removes the worktree and the branches.
+4. After the merge, `orchestrator.py cleanup` closes the session and removes the worktree and the branches.
 
 `skills/agterm-orchestrator/SKILL.md` gives the scripts, the loop and the rules.
 
@@ -22,7 +22,7 @@ Each task gets its own worker session in its own git worktree.
 | `skills/agterm-orchestrator/SKILL.md` | The roles, the scripts, the loop and the rules |
 | `skills/agterm-orchestrator/references/worker-brief.md` | The first prompt of each worker: rules and workflow |
 | `skills/agterm-orchestrator/references/task-file.md` | The form of a task file |
-| `skills/agterm-orchestrator/scripts/` | `start.sh`, `list.sh`, `wake.sh`, `close.sh`, `cleanup.sh`, `orchestrator.sh` |
+| `skills/agterm-orchestrator/scripts/orchestrator.py` | The commands `start`, `list`, `wake`, `close`, `cleanup`, `handoff` and `drain` |
 | `skills/agterm-orchestrator/agents/openai.yaml` | Name, short text and default prompt for the Codex user interface |
 | `.claude-plugin/plugin.json` | Plugin manifest for Claude Code |
 | `.codex-plugin/plugin.json` | Plugin manifest for Codex |
@@ -30,7 +30,7 @@ Each task gets its own worker session in its own git worktree.
 
 ## Requirements
 
-agterm with `agtermctl`, `git`, `jq`, `gh`, revmux, and `claude` or `codex`.
+agterm with `agtermctl`, Python 3.8 or later, `git`, `gh`, revmux, and `claude` or `codex`.
 
 ## Install
 
