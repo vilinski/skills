@@ -17,14 +17,17 @@ The orchestrator does not change code itself.
   The script runs only inside an agterm session.
 - Python 3.8 or later.
   The script needs no other package and no shell, so it runs wherever Python and agterm run.
-- `git`, and `gh` for the state of the pull requests.
+- `git`.
+  For the state of the pull requests, `gh` on GitHub or `glab` on GitLab.
+  The script chooses the tool from the address of `origin`.
+  Without the tool, `list` shows `-` and `cleanup` keeps each worker.
 - `claude` or `codex` on the `PATH` of the orchestrator session.
   A worker gets the same `PATH`.
 - revmux and its skill, for the review in each worker.
 - The skill `agterm` for all other agterm commands.
 
 A worker runs without a person at its terminal.
-Give it a permission mode that allows the whole workflow: edits, `git commit`, `git push`, `gh`, revmux and `agtermctl msg send`.
+Give it a permission mode that allows the whole workflow: edits, `git commit`, `git push`, `gh` or `glab`, revmux and `agtermctl msg send`.
 Set it with `AGTERM_ORCH_CLAUDE_ARGS` or `AGTERM_ORCH_CODEX_ARGS`, for example `--permission-mode auto` for Claude Code.
 The owner decides the mode.
 

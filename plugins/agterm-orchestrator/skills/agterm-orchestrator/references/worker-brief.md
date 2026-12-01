@@ -52,6 +52,7 @@ The section "Your session" at the end names your worktree, your branch, the main
      Do not rebase.
      Then run exactly 1 round with the profile `final`, and fix its confirmed findings.
 7. Push your branch and open a pull request against the default branch.
+   On GitLab, open a merge request with `glab mr create`.
    Name in it what you checked and which review rounds ran.
 8. Report to the orchestrator.
    Give the number of the pull request, what is done, what is left, and each decision for the owner.

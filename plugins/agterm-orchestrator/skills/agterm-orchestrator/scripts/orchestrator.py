@@ -2,8 +2,10 @@
 """Run worker sessions of an agterm orchestrator.
 
 Run it in the orchestrator session, in the main checkout of the repository or in a worktree of it.
-A worker runs only the command "report". It needs Python 3.8 or later, git, agtermctl, and gh for
-list and cleanup. "orchestrator.py <command> -h" gives the options of each command.
+A worker runs only the command "report". It needs Python 3.8 or later, git and agtermctl.
+For the state of the pull requests, list and cleanup use gh (GitHub) or glab (GitLab), chosen from
+the address of origin. Without that tool, list shows "-" and cleanup keeps each worker.
+"orchestrator.py <command> -h" gives the options of each command.
 """
 import argparse
 import json
@@ -172,16 +174,25 @@ class Orchestrator:
                 run(["agtermctl", "msg", "ack", m["id"]])
                 print(f"forwarded a message from {sender}")
 
-    def pull_requests(self, branch, fields):
-        """The pull requests of a branch, or None when gh is missing or fails."""
-        if not shutil.which("gh"):
+    def pull_requests(self, branch):
+        """The pull or merge requests of a branch as {number, state, headRefOid}, or None when the host tool is missing or fails."""
+        url = self.git("remote", "get-url", "origin", check=False).stdout
+        if "github" in url:
+            argv = ["gh", "pr", "list", "--state", "all", "--head", branch, "--json", "number,state,headRefOid"]
+        else:
+            argv = ["glab", "mr", "list", "--all", "--source-branch", branch, "-F", "json"]
+        if not shutil.which(argv[0]):
             return None
-        proc = run(["gh", "pr", "list", "--state", "all", "--head", branch, "--json", fields],
-                   check=False, cwd=self.root)
+        proc = run(argv, check=False, cwd=self.root)
         try:
-            return json.loads(proc.stdout) if proc.returncode == 0 else None
+            found = json.loads(proc.stdout) if proc.returncode == 0 else None
         except ValueError:
             return None
+        if found is None or argv[0] == "gh":
+            return found
+        states = {"opened": "OPEN", "merged": "MERGED", "closed": "CLOSED"}
+        return [{"number": m["iid"], "state": states.get(m["state"], m["state"].upper()), "headRefOid": m["sha"]}
+                for m in found]
 
 
 def cmd_start(o, args):
@@ -233,7 +244,7 @@ def cmd_list(o, args):
         branch = worktrees.get(name, {}).get("branch") or o.settings["branch_prefix"] + name
         session = f"session {workers[name]['id']}" if name in workers else "no session"
         tree = "worktree" if name in worktrees else "no worktree"
-        prs = o.pull_requests(branch, "number,state")
+        prs = o.pull_requests(branch)
         pr = "-" if prs is None else ("no PR" if not prs else f"#{prs[0]['number']} {prs[0]['state']}")
         print(f"{name}  {session}  {tree}  {branch}  {pr}")
 
@@ -272,9 +283,9 @@ def removable(o, name, branch, locked):
     if status.stdout.strip():
         return None, "uncommitted or untracked files"
     tip = o.git("rev-parse", "HEAD", path=wt).stdout.strip()
-    prs = o.pull_requests(branch, "state,headRefOid")
+    prs = o.pull_requests(branch)
     if prs is None:
-        return None, "the pull requests are unknown"
+        return None, "the pull requests are unknown (gh or glab is missing or fails)"
     if any(p["state"] == "OPEN" for p in prs):
         return None, "a pull request is open"
     if not any(p["state"] == "MERGED" and p["headRefOid"] == tip for p in prs):
@@ -297,7 +308,6 @@ def command(root, *args, check=True):
 
 def cmd_cleanup(o, args):
     """Remove each worker whose merged pull request has exactly the commit of its worktree."""
-    require("gh", "it gives the state of the pull requests")
     o.git("fetch", "-q", "--prune", "origin")
     live = o.sessions()
     for name, tree in sorted(o.worktrees().items()):
