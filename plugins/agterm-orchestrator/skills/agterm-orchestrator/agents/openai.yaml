@@ -1,0 +1,4 @@
+interface:
+  display_name: "agterm orchestrator"
+  short_description: "Run one coding agent per task in parallel agterm sessions"
+  default_prompt: "Use $agterm-orchestrator to start workers for the open issues."
