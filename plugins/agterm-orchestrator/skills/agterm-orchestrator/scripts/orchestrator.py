@@ -181,15 +181,16 @@ class Orchestrator:
         return base or "origin/main"
 
     def own_commits(self, branch, tip):
-        """The number of commits of a worker that are no merge, counted from the commit its branch was made at.
+        """The number of commits that the worker made on its branch, from the reflog of the branch.
 
-        None when git has no reflog for the branch, so the start is unknown.
+        A fast-forward or a merge of the default branch adds commits of other people to the branch,
+        so only the reflog tells the commits of the worker. None when git has no reflog for the branch.
         """
-        log = self.git("reflog", "show", "--format=%H", branch, check=False)
-        starts = log.stdout.split()
-        if log.returncode != 0 or not starts:
+        log = self.git("reflog", "show", "--format=%gs", branch, check=False)
+        if log.returncode != 0 or not log.stdout.strip():
             return None
-        return int(self.git("rev-list", "--no-merges", "--count", f"{starts[-1]}..{tip}").stdout)
+        own = ("commit", "cherry-pick", "revert")
+        return sum(1 for subject in log.stdout.splitlines() if subject.startswith(own))
 
     def in_default(self, tip):
         """True when the commit is part of the default branch of origin, so a merge or a fast-forward took it."""
@@ -314,7 +315,7 @@ def removable(o, name, branch, locked):
     # git decides a merge or a fast-forward. Only a squash or a rebase needs the host.
     if o.in_default(tip):
         if not o.own_commits(branch, tip):
-            return None, f"the branch has no commit of its own that is not a merge in {o.default_ref()}"
+            return None, "the worker made no commit on its branch"
     else:
         prs = o.pull_requests(branch)
         if prs is None:
@@ -340,7 +341,7 @@ def command(root, *args, check=True):
 
 
 def cmd_cleanup(o, args):
-    """Remove each worker whose merged pull request has exactly the commit of its worktree."""
+    """Remove each worker whose commit is in the default branch of origin or in a merged pull request."""
     o.git("fetch", "-q", "--prune", "origin")
     live = o.sessions()
     for name, tree in sorted(o.worktrees().items()):
