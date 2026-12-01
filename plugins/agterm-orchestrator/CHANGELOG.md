@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/vilinski/skills/compare/agterm-orchestrator-v0.1.0...agterm-orchestrator-v0.1.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **agterm-orchestrator:** use glab for the pull request state on GitLab ([#5](https://github.com/vilinski/skills/issues/5)) ([3e15823](https://github.com/vilinski/skills/commit/3e158236c2960a721df4c88d397636af45a53fd2))
+
 ## 0.1.0 (2026-12-01)
 
 
