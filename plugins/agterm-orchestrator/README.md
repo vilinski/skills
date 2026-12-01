@@ -30,7 +30,7 @@ Each task gets its own worker session in its own git worktree.
 
 ## Requirements
 
-agterm with `agtermctl`, Python 3.8 or later, `git`, `gh` (GitHub) or `glab` (GitLab), revmux, and `claude` or `codex`.
+agterm with `agtermctl`, Python 3.8 or later, `git`, revmux, `gh` (GitHub) or `glab` (GitLab) for the pull request and for squash merges, and `claude` or `codex`.
 
 ## Install
 
