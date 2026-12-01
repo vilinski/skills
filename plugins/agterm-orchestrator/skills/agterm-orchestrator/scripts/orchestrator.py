@@ -2,8 +2,11 @@
 """Run worker sessions of an agterm orchestrator.
 
 Run it in the orchestrator session, in the main checkout of the repository or in a worktree of it.
-A worker runs only the command "report". It needs Python 3.8 or later, git, agtermctl, and gh for
-list and cleanup. "orchestrator.py <command> -h" gives the options of each command.
+A worker runs only the command "report". It needs Python 3.8 or later, git and agtermctl.
+list and cleanup decide with git alone when the branch was merged or fast-forwarded into the default
+branch of origin. For a squash or a rebase, and for the number of a request, they ask gh (GitHub)
+or glab (GitLab), chosen from the address of origin. Without that tool, cleanup keeps such a worker.
+"orchestrator.py <command> -h" gives the options of each command.
 """
 import argparse
 import json
@@ -172,16 +175,46 @@ class Orchestrator:
                 run(["agtermctl", "msg", "ack", m["id"]])
                 print(f"forwarded a message from {sender}")
 
-    def pull_requests(self, branch, fields):
-        """The pull requests of a branch, or None when gh is missing or fails."""
-        if not shutil.which("gh"):
+    def default_ref(self):
+        """The default branch of origin as a ref, for example origin/main."""
+        base = self.git("symbolic-ref", "--quiet", "--short", "refs/remotes/origin/HEAD", check=False).stdout.strip()
+        return base or "origin/main"
+
+    def own_commits(self, branch, tip):
+        """The number of commits that the worker made on its branch, from the reflog of the branch.
+
+        A fast-forward or a merge of the default branch adds commits of other people to the branch,
+        so only the reflog tells the commits of the worker. None when git has no reflog for the branch.
+        """
+        log = self.git("reflog", "show", "--format=%gs", branch, check=False)
+        if log.returncode != 0 or not log.stdout.strip():
             return None
-        proc = run(["gh", "pr", "list", "--state", "all", "--head", branch, "--json", fields],
-                   check=False, cwd=self.root)
+        own = ("commit", "cherry-pick", "revert")
+        return sum(1 for subject in log.stdout.splitlines() if subject.startswith(own))
+
+    def in_default(self, tip):
+        """True when the commit is part of the default branch of origin, so a merge or a fast-forward took it."""
+        return self.git("merge-base", "--is-ancestor", tip, self.default_ref(), check=False).returncode == 0
+
+    def pull_requests(self, branch):
+        """The pull or merge requests of a branch as {number, state, headRefOid}, or None when the host tool is missing or fails."""
+        url = self.git("remote", "get-url", "origin", check=False).stdout
+        if "github" in url:
+            argv = ["gh", "pr", "list", "--state", "all", "--head", branch, "--json", "number,state,headRefOid"]
+        else:
+            argv = ["glab", "mr", "list", "--all", "--source-branch", branch, "-F", "json"]
+        if not shutil.which(argv[0]):
+            return None
+        proc = run(argv, check=False, cwd=self.root)
         try:
-            return json.loads(proc.stdout) if proc.returncode == 0 else None
+            found = json.loads(proc.stdout) if proc.returncode == 0 else None
         except ValueError:
             return None
+        if found is None or argv[0] == "gh":
+            return found
+        states = {"opened": "OPEN", "merged": "MERGED", "closed": "CLOSED"}
+        return [{"number": m["iid"], "state": states.get(m["state"], m["state"].upper()), "headRefOid": m["sha"]}
+                for m in found]
 
 
 def cmd_start(o, args):
@@ -201,8 +234,7 @@ def cmd_start(o, args):
         if wt.exists():
             raise Fail(f"{wt} exists: use --resume or another name")
         o.git("fetch", "-q", "origin")
-        base = o.git("symbolic-ref", "--quiet", "--short", "refs/remotes/origin/HEAD", check=False).stdout.strip()
-        o.git("worktree", "add", "-q", "-b", branch, str(wt), base or "origin/main")
+        o.git("worktree", "add", "-q", "-b", branch, str(wt), o.default_ref())
 
     o.ensure_layout()
     lines = [BRIEF.read_text().rstrip(), "", "## Your session", "",
@@ -233,9 +265,17 @@ def cmd_list(o, args):
         branch = worktrees.get(name, {}).get("branch") or o.settings["branch_prefix"] + name
         session = f"session {workers[name]['id']}" if name in workers else "no session"
         tree = "worktree" if name in worktrees else "no worktree"
-        prs = o.pull_requests(branch, "number,state")
-        pr = "-" if prs is None else ("no PR" if not prs else f"#{prs[0]['number']} {prs[0]['state']}")
-        print(f"{name}  {session}  {tree}  {branch}  {pr}")
+        where = worktrees.get(name)
+        tip = o.git("rev-parse", "--verify", "-q", branch, check=False).stdout.strip()
+        if not tip:
+            work = "no branch"
+        elif where and o.in_default(tip) and o.own_commits(branch, tip):
+            work = f"merged into {o.default_ref()}"
+        else:
+            work = f"{o.git('rev-list', '--count', f'{o.default_ref()}..{tip}').stdout.strip()} commits ahead"
+        prs = o.pull_requests(branch)
+        pr = "" if prs is None else ("  no PR" if not prs else f"  #{prs[0]['number']} {prs[0]['state']}")
+        print(f"{name}  {session}  {tree}  {branch}  {work}{pr}")
 
 
 def cmd_wake(o, args):
@@ -272,13 +312,18 @@ def removable(o, name, branch, locked):
     if status.stdout.strip():
         return None, "uncommitted or untracked files"
     tip = o.git("rev-parse", "HEAD", path=wt).stdout.strip()
-    prs = o.pull_requests(branch, "state,headRefOid")
-    if prs is None:
-        return None, "the pull requests are unknown"
-    if any(p["state"] == "OPEN" for p in prs):
-        return None, "a pull request is open"
-    if not any(p["state"] == "MERGED" and p["headRefOid"] == tip for p in prs):
-        return None, f"no merged pull request has the commit {tip}"
+    # git decides a merge or a fast-forward. Only a squash or a rebase needs the host.
+    if o.in_default(tip):
+        if not o.own_commits(branch, tip):
+            return None, "the worker made no commit on its branch"
+    else:
+        prs = o.pull_requests(branch)
+        if prs is None:
+            return None, f"the commit {tip} is not in {o.default_ref()}, and gh or glab does not show a merged request"
+        if any(p["state"] == "OPEN" for p in prs):
+            return None, "a pull request is open"
+        if not any(p["state"] == "MERGED" and p["headRefOid"] == tip for p in prs):
+            return None, f"the commit {tip} is not in {o.default_ref()}, and no merged pull request has it"
     # Ask the server: a clone with 1 branch has no remote-tracking branch for the worker.
     proc = o.git("ls-remote", "origin", f"refs/heads/{branch}", check=False)
     if proc.returncode != 0:
@@ -296,8 +341,7 @@ def command(root, *args, check=True):
 
 
 def cmd_cleanup(o, args):
-    """Remove each worker whose merged pull request has exactly the commit of its worktree."""
-    require("gh", "it gives the state of the pull requests")
+    """Remove each worker whose commit is in the default branch of origin or in a merged pull request."""
     o.git("fetch", "-q", "--prune", "origin")
     live = o.sessions()
     for name, tree in sorted(o.worktrees().items()):
