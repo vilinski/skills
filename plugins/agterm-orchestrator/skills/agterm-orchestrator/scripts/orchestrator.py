@@ -82,7 +82,7 @@ class Orchestrator:
 
     def ensure_layout(self):
         """Make the state directories and keep .worktrees/ out of git. Only commands that write call it."""
-        for sub in ("briefs", "workers"):
+        for sub in ("briefs", "tasks", "workers"):
             (self.state / sub).mkdir(parents=True, exist_ok=True)
         exclude = self.common / "info" / "exclude"
         exclude.parent.mkdir(parents=True, exist_ok=True)
@@ -130,17 +130,23 @@ class Orchestrator:
         return [w for w in found if w]
 
     def worktrees(self):
-        """The registered worktrees under .worktrees/, as {name: branch}; the branch is "" when detached."""
-        result, path = {}, None
+        """The registered worktrees under .worktrees/, as {name: {"branch", "locked"}}.
+
+        The branch is "" when the worktree has a detached HEAD.
+        """
+        result, entry = {}, None
         for line in self.git("worktree", "list", "--porcelain").stdout.splitlines():
             if line.startswith("worktree "):
                 path = Path(line[len("worktree "):])
+                entry = None
                 if path.parent.resolve() == self.worktree_dir.resolve():
-                    result[path.name] = ""
-                else:
-                    path = None
-            elif line.startswith("branch refs/heads/") and path is not None:
-                result[path.name] = line[len("branch refs/heads/"):]
+                    entry = result[path.name] = {"branch": "", "locked": False}
+            elif entry is None:
+                continue
+            elif line.startswith("branch refs/heads/"):
+                entry["branch"] = line[len("branch refs/heads/"):]
+            elif line == "locked" or line.startswith("locked "):
+                entry["locked"] = True
         return result
 
     def launch_command(self, agent, prompt_file):
@@ -159,10 +165,12 @@ class Orchestrator:
             if not messages:
                 return
             for m in messages:
+                sender = m.get("from") or "outside agterm"
                 run(["agtermctl", "msg", "send", "--stdin", "--to", to],
-                    stdin=f"[forwarded from {m['from']}]\n{m['body']}")
-                print(f"forwarded a message from {m['from']}")
-            run(["agtermctl", "msg", "ack", *(m["id"] for m in messages)])
+                    stdin=f"[forwarded from {sender}]\n{m['body']}")
+                # Acknowledge each message right after its send, so a later failure forwards nothing twice.
+                run(["agtermctl", "msg", "ack", m["id"]])
+                print(f"forwarded a message from {sender}")
 
     def pull_requests(self, branch, fields):
         """The pull requests of a branch, or None when gh is missing or fails."""
@@ -187,7 +195,7 @@ def cmd_start(o, args):
     wt = o.worktree_dir / args.name
     branch = o.settings["branch_prefix"] + args.name
     if args.resume:
-        if o.worktrees().get(args.name) != branch:
+        if o.worktrees().get(args.name, {}).get("branch") != branch:
             raise Fail(f"{wt} is not a worktree on the branch {branch}")
     else:
         if wt.exists():
@@ -210,7 +218,11 @@ def cmd_start(o, args):
     out = o.agt("session", "new", "--parent", o.session, "--cwd", str(wt), "--name", args.name,
                 "--no-select", "--wait", "--command", o.launch_command(args.agent, brief), "--json").stdout
     sid = json.loads(out)["result"]["id"]
-    write_json(o.record(args.name), {"id": sid, "pane": o.pane_of(sid), "agent": args.agent})
+    # Record the session first: if the pane lookup fails, the worker is still known.
+    record = {"id": sid, "pane": "", "agent": args.agent}
+    write_json(o.record(args.name), record)
+    record["pane"] = o.pane_of(sid)
+    write_json(o.record(args.name), record)
     print(f"started {args.name} ({args.agent}) in {wt} on branch {branch}")
 
 
@@ -218,7 +230,7 @@ def cmd_list(o, args):
     workers = {w["name"]: w for w in o.workers()}
     worktrees = o.worktrees()
     for name in sorted(set(workers) | set(worktrees)):
-        branch = worktrees.get(name) or o.settings["branch_prefix"] + name
+        branch = worktrees.get(name, {}).get("branch") or o.settings["branch_prefix"] + name
         session = f"session {workers[name]['id']}" if name in workers else "no session"
         tree = "worktree" if name in worktrees else "no worktree"
         prs = o.pull_requests(branch, "number,state")
@@ -246,10 +258,13 @@ def cmd_close(o, args):
     print(f"closed {args.name}")
 
 
-def removable(o, name, branch):
-    """The commit of a worktree that can go, or the reason to keep it."""
-    if not branch:
-        return None, "the worktree has a detached HEAD"
+def removable(o, name, branch, locked):
+    """The commit of a worktree that can go and the commit of its remote branch, or the reason to keep it."""
+    expected = o.settings["branch_prefix"] + name
+    if branch != expected:
+        return None, f"the worktree is on {branch or 'a detached HEAD'}, not on {expected}"
+    if locked:
+        return None, "the worktree is locked"
     wt = o.worktree_dir / name
     status = o.git("status", "--porcelain", "--untracked-files=all", path=wt, check=False)
     if status.returncode != 0:
@@ -264,8 +279,11 @@ def removable(o, name, branch):
         return None, "a pull request is open"
     if not any(p["state"] == "MERGED" and p["headRefOid"] == tip for p in prs):
         return None, f"no merged pull request has the commit {tip}"
-    # The fetch before the loop updated the remote-tracking branch.
-    remote = o.git("rev-parse", "--verify", "--quiet", f"refs/remotes/origin/{branch}", check=False).stdout.strip()
+    # Ask the server: a clone with 1 branch has no remote-tracking branch for the worker.
+    proc = o.git("ls-remote", "origin", f"refs/heads/{branch}", check=False)
+    if proc.returncode != 0:
+        return None, "the remote branch is unknown"
+    remote = proc.stdout.split("\t")[0].strip()
     if remote and remote != tip:
         return None, f"the remote branch has the commit {remote}, not {tip}"
     return (tip, remote), ""
@@ -282,8 +300,9 @@ def cmd_cleanup(o, args):
     require("gh", "it gives the state of the pull requests")
     o.git("fetch", "-q", "--prune", "origin")
     live = o.sessions()
-    for name, branch in sorted(o.worktrees().items()):
-        found, reason = removable(o, name, branch)
+    for name, tree in sorted(o.worktrees().items()):
+        branch = tree["branch"]
+        found, reason = removable(o, name, branch, tree["locked"])
         if not found:
             print(f"keep {name}: {reason}")
             continue

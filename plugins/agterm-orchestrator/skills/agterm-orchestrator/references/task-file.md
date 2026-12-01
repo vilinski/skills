@@ -1,7 +1,7 @@
 # Task file
 
 The orchestrator writes 1 task file for each worker.
-`start.sh` adds it after the worker brief.
+`orchestrator.py start` adds it after the worker brief.
 Keep it short: the worker reads the code itself.
 
 ## Example

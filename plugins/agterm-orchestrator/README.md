@@ -22,7 +22,7 @@ Each task gets its own worker session in its own git worktree.
 | `skills/agterm-orchestrator/SKILL.md` | The roles, the scripts, the loop and the rules |
 | `skills/agterm-orchestrator/references/worker-brief.md` | The first prompt of each worker: rules and workflow |
 | `skills/agterm-orchestrator/references/task-file.md` | The form of a task file |
-| `skills/agterm-orchestrator/scripts/orchestrator.py` | The commands `start`, `list`, `wake`, `close`, `cleanup`, `handoff` and `drain` |
+| `skills/agterm-orchestrator/scripts/orchestrator.py` | The commands `start`, `list`, `wake`, `close`, `cleanup`, `handoff` and `drain`, and `report` for the workers |
 | `skills/agterm-orchestrator/agents/openai.yaml` | Name, short text and default prompt for the Codex user interface |
 | `.claude-plugin/plugin.json` | Plugin manifest for Claude Code |
 | `.codex-plugin/plugin.json` | Plugin manifest for Codex |
