@@ -1,6 +1,6 @@
 {
   "name": "agterm-orchestrator",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Run several coding agents in parallel in agterm: one worker session per task, in its own git worktree, with a revmux review before the pull request",
   "author": {
     "name": "Andreas Vilinski"
