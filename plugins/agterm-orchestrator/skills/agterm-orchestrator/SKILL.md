@@ -102,11 +102,37 @@ python3 \
    `git merge-base --is-ancestor origin/main <head of the pull request>`.
    If it does not, tell the worker to merge the default branch into its branch.
    Then the worker runs 1 more review round with the profile `final`.
+   If 2 or more pull requests change the same files, recommend an order for the merge.
 8. Right after each merge, update the main checkout with `git pull --ff-only`.
    Run `orchestrator.py cleanup`, read its output, then run `orchestrator.py cleanup --yes`.
    Tell the other workers that the default branch moved.
+   After a group of merges, run the gate of the project on the new default branch yourself.
+   2 pull requests that pass alone can break the build together.
 9. Open an issue for each follow-up task that a worker reports.
    Do not give the follow-up task to the same worker.
+
+## The owner looks at a change
+
+Show a change in the UI to the owner as pictures.
+Do not only tell the owner to find and start the app.
+
+1. Give the capture to 1 subagent.
+   It uses the steps from the report of the worker to get to each changed state.
+2. The subagent captures only the window of the test instance, by its window id.
+   It never captures the full screen.
+   If it must click or type, it makes sure before each event that the front window belongs to the process of the test instance.
+   If it does not, the subagent stops.
+   Synthetic input can go into other windows of the owner, for example a chat.
+3. The subagent keeps the screen awake during the run, for example with `caffeinate`.
+   It saves the pictures outside the repository.
+4. For each state, it saves the full window and a crop of the changed area, at least 600 pixels wide.
+   Show the crop, so that small details are large enough.
+   If the change is about colours, it captures each theme.
+5. Show the pictures to the owner on 1 page, with 1 question for each decision, for example with the skill `huddle`.
+   Put the commands for the live version next to the pictures: the branch, the build, how to stop an old instance, and the start with its own state directories.
+   Without own state directories, a new instance can connect to the old one, and the owner sees the old version.
+6. After the owner asked for changes, ask the next time only about the changed items.
+   Do not ask again about the items that the owner accepted.
 
 ## Rules
 
@@ -117,6 +143,9 @@ python3 \
 - Keep the context of the orchestrator small.
   Give long work, for example the analysis of many issues, to a subagent.
 - If the owner waits for the sessions to end, for example before a restart of agterm, start no new worker.
+- Keep the open decisions of the owner in 1 issue.
+  Do not repeat them in each message.
+- If you run a revmux round yourself while the owner watches, show its TUI in an agterm overlay.
 - A worker that a usage limit stopped does not continue by itself.
   After the reset, run `orchestrator.py wake`.
 - Before the context of the orchestrator is full, write `state.md`: the commit of the default branch, the running workers, the open pull requests and the open decisions.
