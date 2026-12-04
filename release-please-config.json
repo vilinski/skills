@@ -54,6 +54,24 @@
         }
       ],
       "initial-version": "0.1.0"
+    },
+    "plugins/dream": {
+      "component": "dream",
+      "package-name": "dream",
+      "changelog-path": "CHANGELOG.md",
+      "extra-files": [
+        {
+          "type": "json",
+          "path": ".claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": ".codex-plugin/plugin.json",
+          "jsonpath": "$.version"
+        }
+      ],
+      "initial-version": "0.1.0"
     }
   }
 }

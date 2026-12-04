@@ -19,6 +19,11 @@
       "name": "agterm-orchestrator",
       "source": "./plugins/agterm-orchestrator",
       "description": "Run several coding agents in parallel in agterm: one worker session per task, in its own git worktree, with a revmux review before the pull request"
+    },
+    {
+      "name": "dream",
+      "source": "./plugins/dream",
+      "description": "Learn from past sessions: find the corrections of the user, propose setup changes for approval, and consolidate memory"
     }
   ]
 }
