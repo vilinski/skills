@@ -1,6 +1,6 @@
 {
   "name": "dream",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Learn from past sessions: find the corrections of the user, propose setup changes for approval, and consolidate memory",
   "author": {
     "name": "Andreas Vilinski"
