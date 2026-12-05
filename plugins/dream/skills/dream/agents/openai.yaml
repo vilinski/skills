@@ -1,0 +1,6 @@
+interface:
+  display_name: "dream"
+  short_description: "Learn from past sessions and propose setup changes"
+  default_prompt: "Use $dream to review the sessions of the last days and propose changes to my setup."
+policy:
+  allow_implicit_invocation: false
