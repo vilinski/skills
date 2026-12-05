@@ -24,6 +24,11 @@
       "name": "build-quiet",
       "source": "./plugins/build-quiet",
       "description": "Builds, lints and tests with small output: flags and filters for cargo and dotnet that cut the output to the errors and 1 summary line"
+    },
+    {
+      "name": "dream",
+      "source": "./plugins/dream",
+      "description": "Learn from past sessions: find the corrections of the user, propose setup changes for approval, and consolidate memory"
     }
   ]
 }

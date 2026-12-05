@@ -1,0 +1,33 @@
+{
+  "name": "dream",
+  "version": "0.0.0",
+  "description": "Learn from past sessions: find the corrections of the user, propose setup changes for approval, and consolidate memory",
+  "author": {
+    "name": "Andreas Vilinski"
+  },
+  "license": "MIT",
+  "keywords": [
+    "memory",
+    "reflection",
+    "self-improvement",
+    "sessions",
+    "claude-md",
+    "dreaming"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "dream",
+    "shortDescription": "Learn from past sessions and propose setup changes",
+    "longDescription": "Reads the turns that the user typed and answered in past Claude Code sessions, finds the corrections and standing rules, groups them over sessions, and proposes changes to CLAUDE.md, AGENTS.md, memory, skills and hooks. The user approves each change. A second mode consolidates all memory folders.",
+    "developerName": "Andreas Vilinski",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Review the sessions of the last days and propose changes to my setup",
+      "Consolidate my memory folders"
+    ]
+  }
+}
