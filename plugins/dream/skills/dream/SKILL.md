@@ -28,11 +28,12 @@ All data is in `~/.claude/dream/`, a folder that only the user can read.
 
 | File | Content |
 |---|---|
-| `config.json` | `exclude`: parts of project paths that the skill never reads, for example work projects |
+| `config.json` | `exclude`: parts of project paths that the skill never reads, for example work projects. `budget_usd`: the cost above which the agent asks first (default 5) |
 | `state.json` | The end of the last extract window |
 | `pending/*.jsonl` | The extracted turns, 1 line for each turn |
 | `watch.jsonl` | Single cases from earlier runs |
 | `decisions.jsonl` | 1 line for each decision of the user |
+| `backups/<time>/` | Copies of the files that step 6 changed, made before the change |
 
 ## Steps
 
@@ -50,8 +51,11 @@ python3 -I <directory of this skill>/scripts/extract.py
 
 The script needs Python 3.9 or later and no other package.
 It uses no network and no model.
-It prints 1 line: turns, sessions, characters and the window.
+It prints 2 lines.
+The first line gives the new turns, the sessions, the characters and the window.
 The window starts at the end of the last run and goes back at most 7 days.
+The second line gives all pending turns, a cost estimate and the budget.
+If it says `OVER BUDGET`, give the estimate to the user and ask before you continue.
 
 List `~/.claude/dream/pending/`.
 If it is empty, say so and stop.
@@ -71,7 +75,9 @@ Choose the split by the number of characters that step 1 printed:
 - Up to 300,000 characters: 1 agent does steps 2 to 4 for all turns.
 - More than 300,000 characters: 1 analyser for each project, in parallel, for steps 2 and 3.
   Then 1 organiser gets their results and does the grouping over projects and step 4.
-- More than 1,000,000 characters: give the size to the user and ask before you start.
+  Before the organiser starts, make sure that each project with turns has a result.
+  If a result is missing, start the analyser of that project again 1 time.
+  If it is still missing, tell the user which project has no result.
 
 `references/analysis-task.md` gives the task text for the agents and the JSON that they return.
 Put the topic focus into the task, if the user gave one.
@@ -93,6 +99,9 @@ If there is no proposal and no finding, say so in 1 line and go to step 7.
 
 ### 6. Apply
 
+Before the first change, copy each file that you will change to `~/.claude/dream/backups/<UTC time>/`, with its full path below that folder.
+Say where the copies are.
+
 Change only what the user approved, and only as the user approved it.
 For a file in a git repository, show the diff before you commit.
 Never commit or push without the OK of the user.
@@ -102,6 +111,7 @@ Never commit or push without the OK of the user.
 - Append 1 line to `decisions.jsonl` for each decision: `{"time", "key", "decision", "target", "note"}`.
   A rejected problem does not come back as a proposal.
 - Write `watch.jsonl` again: the new watch items, and the old items that are younger than 60 days and did not become a proposal.
+- Delete the backups that are older than 30 days.
 - Delete the pending files that this run read.
   They contain raw text of the user.
 - Say in 1 line what changed and how many tokens the analysis used.

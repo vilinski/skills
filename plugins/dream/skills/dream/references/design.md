@@ -40,8 +40,9 @@ transcripts -> 1 extract (script) -> 2 find corrections (agent without write too
 4. **2 sessions or a standing rule.**
    A single case goes to a watch list.
    A proposal needs the same problem in 2 sessions, or a standing rule of the user ("always", "never", "from now on").
-5. **The newest statement wins.**
-   When 2 statements of the user contradict each other, the newest one wins, and the proposal names both dates.
+5. **The newer statement wins only when it is plainly a correction.**
+   Otherwise the conflict goes to the user with both dates and sources.
+   A passing remark in 1 session never replaces a recorded decision.
 6. **Check the facts.**
    The agent checks each fact that a proposal rests on (the file, the line, the command) before the page shows it.
 7. **The order of the levers.**
@@ -62,10 +63,17 @@ transcripts -> 1 extract (script) -> 2 find corrections (agent without write too
 
 These numbers come from 1 user and are not a benchmark.
 
+11. **Cost control.**
+    The script estimates the cost from the characters, with a rate measured on 1 run, and the agent asks above a budget.
+    The analysis prompt asks for few turns, because each turn sends the whole context again.
+12. **Backups and a coverage check.**
+    The files are copied before a change.
+    In a split run, each project must have a result before the organiser starts.
+
 ## Comparison with Claude Managed Agents "Dreams"
 
 Dreams is an API job that reads a memory store and up to 100 sessions, and writes a new, reorganised memory store.
-dream takes these ideas from it: the newest value wins on a contradiction, check the facts, start small, a focus for the run, and a mode that consolidates memory.
+dream takes these ideas from Dreams and from its cookbook recipe "Dreaming with a dynamic workflow": the newer value wins only on a plain correction, check the facts, start small, a focus for the run, a mode that consolidates memory, few turns for each agent, a cost estimate with a budget, backups, a coverage check, and the rule that injected text is never a finding.
 dream is different on purpose:
 
 - Dreams writes a complete new store. dream proposes single changes, and the user approves each one.

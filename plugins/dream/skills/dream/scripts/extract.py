@@ -22,6 +22,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 MAX_DAYS = 7
+DEFAULT_BUDGET_USD = 5.0
+# Measured: 7 days, 188 turns, about 203,000 characters cost about 2.48 US dollars
+# with Claude Opus 5.5 (list price, December 2026). The analysis reads the turns
+# again on each of its turns, so the cost grows with the size, not with the count.
+USD_PER_100K_CHARS = 1.25
 TEXT_LIMIT = 3000      # characters of 1 user turn
 REPLY_LIMIT = 1500     # characters of the assistant text before it (the end is kept)
 DEFAULT_EXCLUDE: list[str] = []  # set "exclude" in config.json, for example for work projects
@@ -312,6 +317,7 @@ def main(argv: list[str] | None = None) -> int:
 
     config = load_json(home / "config.json", {})
     exclude = config.get("exclude", DEFAULT_EXCLUDE)
+    budget = float(config.get("budget_usd", DEFAULT_BUDGET_USD))
     state = load_json(home / "state.json", {})
 
     end = parse_time(args.now) if args.now else datetime.now(timezone.utc)
@@ -351,7 +357,25 @@ def main(argv: list[str] | None = None) -> int:
     if turns or not args.quiet:
         note = " (the last run was more than %d days ago: older turns skipped)" % MAX_DAYS if skipped_old else ""
         print(f"{len(turns)} turns, {sessions} sessions, {chars} characters, window {start:%Y-%m-%d %H:%M} to {end:%Y-%m-%d %H:%M} UTC{note}")
+        print(pending_summary(pending, budget))
     return 0
+
+
+def pending_summary(pending: Path, budget: float) -> str:
+    """1 line about all pending files: their size, the cost estimate and the budget."""
+    files = sorted(pending.glob("*.jsonl"))
+    chars = 0
+    for path in files:
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            try:
+                turn = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            chars += len(turn.get("text", "")) + len(turn.get("assistant_before", ""))
+    estimate = chars / 100_000 * USD_PER_100K_CHARS
+    verdict = "OVER BUDGET: ask the user before the analysis" if estimate > budget else "within budget"
+    return (f"pending: {len(files)} files, {chars} characters, estimate about {estimate:.2f} USD "
+            f"(rate measured with Claude Opus 5.5), budget {budget:.2f} USD, {verdict}")
 
 
 if __name__ == "__main__":

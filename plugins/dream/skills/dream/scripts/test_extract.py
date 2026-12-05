@@ -188,6 +188,15 @@ class Extract(unittest.TestCase):
         self.assertLessEqual(len(turns[0]["text"]), extract.TEXT_LIMIT + 10)
         self.assertTrue(turns[0]["assistant_before"].endswith("ENDE"))
 
+    def test_pending_summary_and_budget(self):
+        self.home.mkdir(parents=True)
+        (self.home / "config.json").write_text(json.dumps({"budget_usd": 0.01}))
+        self.transcript([user("wort " * 500)])
+        _, out = self.run_extract()
+        line = out.splitlines()[1]
+        self.assertTrue(line.startswith("pending: 1 files, "))
+        self.assertIn("budget 0.01 USD, OVER BUDGET", line)
+
     def test_files_are_private(self):
         self.transcript([user("x")])
         self.run_extract()
