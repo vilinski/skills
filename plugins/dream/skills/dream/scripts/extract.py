@@ -23,10 +23,12 @@ from pathlib import Path
 
 MAX_DAYS = 7
 DEFAULT_BUDGET_USD = 5.0
-# Measured: 7 days, 188 turns, about 203,000 characters cost about 2.48 US dollars
-# with Claude Opus 5.5 (list price, December 2026). The analysis reads the turns
-# again on each of its turns, so the cost grows with the size, not with the count.
-USD_PER_100K_CHARS = 1.25
+# Measured with Claude Opus 5.5 at list price, December 2026, 2 runs of 7 days:
+# 203,000 characters cost 2.48 US dollars, 209,000 characters cost 1.46 US dollars.
+# The mean is about 1 US dollar for each 100,000 characters. In the same test,
+# Claude Fable 5.2 cost about 1.6 times and Claude Sonnet 5.5 about 0.45 times
+# as much as Opus. The cost grows with the size of the turns, not with their count.
+USD_PER_100K_CHARS = 1.0
 TEXT_LIMIT = 3000      # characters of 1 user turn
 REPLY_LIMIT = 1500     # characters of the assistant text before it (the end is kept)
 DEFAULT_EXCLUDE: list[str] = []  # set "exclude" in config.json, for example for work projects

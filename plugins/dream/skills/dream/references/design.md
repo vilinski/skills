@@ -61,6 +61,19 @@ transcripts -> 1 extract (script) -> 2 find corrections (agent without write too
 - 7 days, 25 sessions: 188 turns, 26 corrections, 8 standing rules, 6 proposals; about 193,000 tokens, 10 minutes.
 - `/dream memory` on 193 memory files in 3 parallel agents: 59 findings; about 307,000 tokens.
 
+- 1 more run of 7 days (198 turns, 209,000 characters) on 3 models, with the same task:
+
+  | Model | Cost | Corrections | Proposals |
+  |---|---|---|---|
+  | Claude Sonnet 5.5 | 0.66 USD | 18 | 1 |
+  | Claude Opus 5.5 | 1.46 USD | 23 | 5 |
+  | Claude Fable 5.2 | 2.38 USD | 25 | 7 |
+
+  Sonnet dropped the most important problem of the window.
+  Opus was the only model that found its cause in the code of a tool.
+  Fable found the most problems.
+  For this reason, the analysis runs on the model of the session, and Sonnet is not the default.
+
 These numbers come from 1 user and are not a benchmark.
 
 11. **Cost control.**

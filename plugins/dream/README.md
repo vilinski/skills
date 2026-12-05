@@ -42,7 +42,8 @@ In Codex, it works only when Claude Code sessions are on the same computer.
 
 ## Cost
 
-The analysis of 7 days with 25 sessions used about 193,000 tokens, about 2.50 US dollars with Claude Opus 5.5.
+The analysis of 7 days cost 1.50 to 2.50 US dollars with Claude Opus 5.5, about 2.40 US dollars with Claude Fable 5.2, and about 0.70 US dollars with Claude Sonnet 5.5.
+Sonnet found clearly fewer problems, so the analysis runs on the model of your session.
 The script prints a cost estimate before the analysis starts.
 Above your budget (`budget_usd` in `~/.claude/dream/config.json`, default 5 US dollars), the agent asks you first.
 
