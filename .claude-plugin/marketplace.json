@@ -19,6 +19,11 @@
       "name": "agterm-orchestrator",
       "source": "./plugins/agterm-orchestrator",
       "description": "Run several coding agents in parallel in agterm: one worker session per task, in its own git worktree, with a revmux review before the pull request"
+    },
+    {
+      "name": "build-quiet",
+      "source": "./plugins/build-quiet",
+      "description": "Builds, lints and tests with small output: flags and filters for cargo and dotnet that cut the output to the errors and 1 summary line"
     }
   ]
 }
