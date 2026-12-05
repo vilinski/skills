@@ -1,0 +1,4 @@
+interface:
+  display_name: "build quiet"
+  short_description: "Run builds and tests with small output"
+  default_prompt: "Use $build-quiet to run the tests of this project with small output."

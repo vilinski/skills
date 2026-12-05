@@ -1,0 +1,17 @@
+{
+  "name": "build-quiet",
+  "version": "0.0.0",
+  "description": "Builds, lints and tests with small output: flags and filters for cargo and dotnet that cut the output to the errors and 1 summary line",
+  "author": {
+    "name": "Andreas Vilinski"
+  },
+  "license": "MIT",
+  "keywords": [
+    "cargo",
+    "dotnet",
+    "build",
+    "tests",
+    "tokens",
+    "output"
+  ]
+}
