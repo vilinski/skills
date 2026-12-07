@@ -55,6 +55,12 @@ claude plugin install \
   refactor-loop@vilinski
 ```
 
+In Claude Code 2.1.275 or later, 1 step is sufficient:
+
+```
+/plugin install refactor-loop --marketplace vilinski/skills
+```
+
 The `/goal` command of Codex is a feature that you must turn on: set `goals = true` in the section `[features]` of `config.toml`.
 
 ## Versions
