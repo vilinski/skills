@@ -5,7 +5,7 @@ With it, the agent runs a code review with the program [revrs](https://github.co
 The agent writes the scope of a review round, runs the review, reads the findings, fixes them and reviews again.
 
 The skill needs the program `revrs` on `PATH`.
-It also needs `jq`, and the CLIs that the chosen profile starts: `claude`, and `codex` for a profile with a codex peer.
+It also needs `jq`, and each CLI that the chosen profile starts: `claude`, `codex`, `agy` or `opencode`.
 `revrs config` shows the roster of each profile.
 
 To install revrs on macOS, or on Linux with Homebrew:
