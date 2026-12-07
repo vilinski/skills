@@ -1,0 +1,4 @@
+interface:
+  display_name: "revrs"
+  short_description: "Review a change with several models and fix the findings"
+  default_prompt: "Use $revrs to review this branch."
