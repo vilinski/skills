@@ -29,6 +29,11 @@
       "name": "dream",
       "source": "./plugins/dream",
       "description": "Learn from past sessions: find the corrections of the user, propose setup changes for approval, and consolidate memory"
+    },
+    {
+      "name": "revrs",
+      "source": "./plugins/revrs",
+      "description": "Run a multi-agent code review with the revrs program, fix what it finds and review again"
     }
   ]
 }
