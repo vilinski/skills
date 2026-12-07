@@ -1,0 +1,17 @@
+{
+  "name": "revrs",
+  "version": "0.0.0",
+  "description": "Run a multi-agent code review with the revrs program, fix what it finds and review again",
+  "author": {
+    "name": "Andreas Vilinski"
+  },
+  "license": "MIT",
+  "keywords": [
+    "code-review",
+    "review",
+    "multi-agent",
+    "claude",
+    "codex",
+    "revrs"
+  ]
+}
