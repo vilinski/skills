@@ -5,7 +5,10 @@ With it, the agent runs a code review with the program [revrs](https://github.co
 The agent writes the scope of a review round, runs the review, reads the findings, fixes them and reviews again.
 
 The skill needs the program `revrs` on `PATH`.
-On macOS, or on Linux with Homebrew:
+It also needs `jq`, and the CLIs that the chosen profile starts: `claude`, and `codex` for a profile with a codex peer.
+`revrs config` shows the roster of each profile.
+
+To install revrs on macOS, or on Linux with Homebrew:
 
 ```sh
 brew install \
@@ -25,8 +28,8 @@ The [README of revrs](https://github.com/vilinski/revrs#install) gives the other
 | `version.txt` | The version of the plugin, for release-please |
 
 The source of `SKILL.md` is `skill/SKILL.md` in the repository of revrs.
-A new release of revrs brings a new copy here.
-Do not change the copy in this repository.
+After each release of revrs, its workflow `sync-skill` opens a pull request here when the skill changed.
+Do not change the copy in this repository: change the source.
 
 ## Install
 
