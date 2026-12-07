@@ -1,0 +1,33 @@
+{
+  "name": "revrs",
+  "version": "0.0.0",
+  "description": "Run a multi-agent code review with the revrs program, fix what it finds and review again",
+  "author": {
+    "name": "Andreas Vilinski"
+  },
+  "license": "MIT",
+  "keywords": [
+    "code-review",
+    "review",
+    "multi-agent",
+    "claude",
+    "codex",
+    "revrs"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "revrs",
+    "shortDescription": "Review a change with several models and fix the findings",
+    "longDescription": "Drives the revrs program: writes the scope of a review round, runs reviewers on Claude, Codex and other CLIs in parallel, reads the verified findings, fixes them with a failing test first and reviews again until the round is clean. Needs the program revrs on PATH.",
+    "developerName": "Andreas Vilinski",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use $revrs to review this branch",
+      "Use $revrs to review the last commit and fix what it finds"
+    ]
+  }
+}
