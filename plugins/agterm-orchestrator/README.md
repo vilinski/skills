@@ -46,6 +46,12 @@ claude plugin install \
   agterm-orchestrator@vilinski
 ```
 
+In Claude Code 2.1.275 or later, 1 step is sufficient:
+
+```
+/plugin install agterm-orchestrator --marketplace vilinski/skills
+```
+
 ## Versions
 
 The CI of the repository makes each new version from the commit messages.
