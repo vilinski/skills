@@ -1,6 +1,6 @@
 {
   "name": "build-quiet",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Builds, lints and tests with small output: flags and filters for cargo and dotnet that cut the output to the errors and 1 summary line",
   "author": {
     "name": "Andreas Vilinski"
