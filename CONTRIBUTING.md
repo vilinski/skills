@@ -98,10 +98,11 @@ This section is for the maintainer. The CI uses release-please.
 When the CI is on, a release goes like this:
 
 1. You push commits to `main`.
-2. The CI opens or updates one release pull request. The pull request sets the new version in both
-   `plugin.json` files, in `version.txt` and in `.release-please-manifest.json`. It adds the changes to
-   `CHANGELOG.md`.
-3. You read the release pull request and merge it. Nothing is published before this step.
+2. The CI opens or updates one release pull request for each changed plugin. The pull request sets
+   the new version of that plugin in both `plugin.json` files, in `version.txt` and in
+   `.release-please-manifest.json`. It adds the changes to the plugin's `CHANGELOG.md`.
+3. You read a release pull request and merge it. Only that plugin is published, and nothing is
+   published before this step. Leave the pull request of a plugin open to hold its release back.
 4. The CI makes the tag `<plugin>-v<version>` and a GitHub release. It attaches the zip file of each skill to
    the release.
 5. Claude Code and Codex get the new version at the next update of the marketplace.
