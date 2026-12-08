@@ -4,10 +4,10 @@
 # CONTRIBUTING.md, section "Turn the CI on or off", gives the steps.
 #
 # 1. A push to main or a pull request: the job "check" checks the marketplace.
-# 2. A push to main: release-please opens or updates one release pull request. The pull request
-#    sets the new version and the changelog of each changed plugin.
-# 3. A merge of the release pull request: release-please makes a tag and a GitHub release for each
-#    changed plugin. The job "publish" attaches the zip file of each skill to the release.
+# 2. A push to main: release-please opens or updates one release pull request for each changed
+#    plugin. The pull request sets the new version and the changelog of that plugin.
+# 3. A merge of a release pull request: release-please makes a tag and a GitHub release for that
+#    plugin. The job "publish" attaches the zip file of its skill to the release.
 name: release
 
 on:
