@@ -1,6 +1,6 @@
 {
   "name": "revrs",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Run a multi-agent code review with the revrs program, fix what it finds and review again",
   "author": {
     "name": "Andreas Vilinski"
