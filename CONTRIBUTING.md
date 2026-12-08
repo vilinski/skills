@@ -102,7 +102,8 @@ When the CI is on, a release goes like this:
    the new version of that plugin in both `plugin.json` files, in `version.txt` and in
    `.release-please-manifest.json`. It adds the changes to the plugin's `CHANGELOG.md`.
 3. You read a release pull request and merge it. Only that plugin is published, and nothing is
-   published before this step. Leave the pull request of a plugin open to hold its release back.
+   published before this step. Leave the pull request of a plugin open to hold its release back. The CI rebuilds every open release
+   pull request on each push to `main`, so a merge of one does not leave the others in conflict.
 4. The CI makes the tag `<plugin>-v<version>` and a GitHub release. It attaches the zip file of each skill to
    the release.
 5. Claude Code and Codex get the new version at the next update of the marketplace.
