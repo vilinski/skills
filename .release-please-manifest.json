@@ -4,5 +4,6 @@
   "plugins/agterm-orchestrator": "0.1.1",
   "plugins/build-quiet": "0.1.0",
   "plugins/dream": "0.1.0",
-  "plugins/revrs": "0.1.0"
+  "plugins/revrs": "0.1.0",
+  "plugins/nitpickrs": "0.1.0"
 }
