@@ -45,6 +45,10 @@ Set the limit of your shell call to 10 minutes: the page stays open for up to 60
 
 After you changed the plan, save the output to a file and run the review again with `--notes`.
 
+In Claude Code, a hook of this plugin starts the review itself when you call `ExitPlanMode`.
+When the call is denied with notes of the user, change the plan for each note and call `ExitPlanMode` again.
+Do not start a second review of the same plan yourself.
+
 ## The result
 
 | Exit code | Output | Meaning |

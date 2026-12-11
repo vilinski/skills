@@ -19,10 +19,22 @@ cargo install \
 | Path | Content |
 |---|---|
 | `skills/nitpickrs/SKILL.md` | How the agent writes a question file, starts a plan review and reads the result |
+| `hooks/hooks.json`, `hooks/review_plan.py` | The hook that opens the plan review when Claude Code leaves the plan mode |
 | `skills/nitpickrs/agents/openai.yaml` | Name, short text and default prompt for the Codex user interface |
 | `.claude-plugin/plugin.json` | Plugin manifest for Claude Code |
 | `.codex-plugin/plugin.json` | Plugin manifest for Codex |
 | `version.txt` | The version of the plugin, for release-please |
+
+## Hook for the plan review
+
+The plugin has a hook on the tool `ExitPlanMode` of Claude Code.
+When Claude finishes a plan in a session of agterm or ngterm, the hook opens the plan with `nitpickrs review`.
+
+- You write notes and press Send: Claude gets the notes and changes the plan.
+- You press Send without notes, or you close the page: the normal approval of the plan goes on.
+
+The hook needs `python3`.
+To turn the hook off, set the environment variable `NITPICKRS_PLAN_HOOK=0`.
 
 ## Install
 
