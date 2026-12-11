@@ -12,6 +12,7 @@ the marketplace is `vilinski`.
 | [`build-quiet`](plugins/build-quiet/README.md) | Builds, lints and tests with small output: flags and filters for cargo and dotnet |
 | [`dream`](plugins/dream/README.md) | Learn from past sessions: find your corrections, propose setup changes for your approval, and consolidate memory |
 | [`revrs`](plugins/revrs/README.md) | Run a multi-agent code review with the [revrs](https://github.com/vilinski/revrs) program, fix what it finds and review again |
+| [`nitpickrs`](plugins/nitpickrs/README.md) | Ask the user a question or get notes on a markdown plan in an agterm or ngterm overlay with the [nitpickrs](https://github.com/vilinski/nitpickrs) program |
 | [`refactor-loop`](plugins/refactor-loop/README.md) | Find the big structural problems of a codebase, record them as issues in the repository, and solve one issue in each `/goal` run |
 
 ## Install for Claude Code and Codex with one command

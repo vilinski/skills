@@ -1,0 +1,4 @@
+interface:
+  display_name: "nitpickrs"
+  short_description: "Ask a question or review a plan in a terminal overlay"
+  default_prompt: "Use $nitpickrs to get my notes on this plan."

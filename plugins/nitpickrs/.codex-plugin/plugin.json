@@ -1,0 +1,33 @@
+{
+  "name": "nitpickrs",
+  "version": "0.1.0",
+  "description": "Ask the user a question or get notes on a markdown plan in an agterm or ngterm overlay with the nitpickrs program; the answer comes back as compact JSON",
+  "author": {
+    "name": "Andreas Vilinski"
+  },
+  "license": "MIT",
+  "keywords": [
+    "question",
+    "plan-review",
+    "annotation",
+    "agterm",
+    "ngterm",
+    "nitpickrs"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "nitpickrs",
+    "shortDescription": "Ask a question or review a plan in a terminal overlay",
+    "longDescription": "Drives the nitpickrs program: shows a question with options, or a markdown plan for notes, as a page in the overlay of agterm or ngterm, and reads the answer of the user as compact JSON. Needs the program nitpickrs on PATH and a session in agterm or ngterm.",
+    "developerName": "Andreas Vilinski",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use $nitpickrs to ask me which option to take",
+      "Use $nitpickrs to get my notes on this plan"
+    ]
+  }
+}
