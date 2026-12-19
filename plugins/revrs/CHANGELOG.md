@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/vilinski/skills/compare/revrs-v0.1.0...revrs-v0.1.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **revrs:** sync the skill with revrs v0.2.1 ([#22](https://github.com/vilinski/skills/issues/22)) ([d7a56c2](https://github.com/vilinski/skills/commit/d7a56c23f663c38941391cf259559f900bd2eea0))
+
 ## 0.1.0 (2026-12-08)
 
 
