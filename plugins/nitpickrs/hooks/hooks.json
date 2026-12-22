@@ -10,7 +10,7 @@
             "args": [
               "${CLAUDE_PLUGIN_ROOT}/hooks/review_plan.py"
             ],
-            "timeout": 600
+            "timeout": 3600
           }
         ]
       }

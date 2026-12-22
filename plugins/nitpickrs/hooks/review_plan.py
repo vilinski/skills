@@ -11,7 +11,8 @@ import subprocess
 import sys
 import tempfile
 
-# The hook has 600 seconds. nitpickrs ends before that.
+# The countdown of the page. A change of a note restarts it, and the user can pause it.
+# The limit in hooks.json is much longer, so that Claude Code does not stop the hook during a review.
 REVIEW_SECONDS = "570"
 
 
