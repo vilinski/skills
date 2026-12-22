@@ -11,7 +11,7 @@ To install nitpickrs, you need the Rust toolchain:
 ```sh
 cargo install \
   --git https://github.com/vilinski/nitpickrs \
-  --tag v0.3.0
+  --tag v0.3.1
 ```
 
 ## Content

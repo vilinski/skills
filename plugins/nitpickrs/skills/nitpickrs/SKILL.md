@@ -9,7 +9,7 @@ nitpickrs shows a page in the overlay of the terminal and prints the answer of t
 It needs a session of agterm or ngterm (`AGTERM_SESSION_ID` or `NGTERM_SESSION_ID`).
 
 If `nitpickrs --version` fails, nitpickrs is not installed.
-Stop and tell the user to install it: `cargo install --git https://github.com/vilinski/nitpickrs --tag v0.3.0`.
+Stop and tell the user to install it: `cargo install --git https://github.com/vilinski/nitpickrs --tag v0.3.1`.
 
 ## Ask a question
 
