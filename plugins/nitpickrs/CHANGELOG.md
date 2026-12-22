@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/vilinski/skills/compare/nitpickrs-v0.2.1...nitpickrs-v0.2.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **nitpickrs:** sync the plugin with nitpickrs v0.3.1 ([#32](https://github.com/vilinski/skills/issues/32)) ([6ff1059](https://github.com/vilinski/skills/commit/6ff10593883eaa57dfbc8fa2bf27e538b3e548c5))
+
 ## [0.2.1](https://github.com/vilinski/skills/compare/nitpickrs-v0.2.0...nitpickrs-v0.2.1) (2026-12-22)
 
 

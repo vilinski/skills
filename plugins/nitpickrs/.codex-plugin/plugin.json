@@ -1,6 +1,6 @@
 {
   "name": "nitpickrs",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Ask the user a question or get notes on a markdown plan in an agterm or ngterm overlay with the nitpickrs program; the answer comes back as compact JSON",
   "author": {
     "name": "Andreas Vilinski"
