@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/vilinski/skills/compare/nitpickrs-v0.2.2...nitpickrs-v0.3.0) (2026-12-31)
+
+
+### Features
+
+* **nitpickrs:** keep discussions in Markdown with nitpickrs v0.4.0 ([cdc3fbe](https://github.com/vilinski/skills/commit/cdc3fbedee31e9933b9c909a40c1a85c3005167b))
+
 ## [0.2.2](https://github.com/vilinski/skills/compare/nitpickrs-v0.2.1...nitpickrs-v0.2.2) (2026-12-22)
 
 
