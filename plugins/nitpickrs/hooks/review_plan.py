@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PreToolUse hook for ExitPlanMode: the user reviews the plan with nitpickrs.
 
-Notes of the user deny the tool call, and Claude gets the notes as the reason.
+A note or an invalid review mark stops the tool call. Claude gets the reason.
 In each other case the hook prints nothing, and the normal approval of the plan goes on.
 """
 import json
@@ -32,7 +32,13 @@ def reason(notes):
     """Writes the notes as the text that Claude reads."""
     lines = [
         "The user reviewed the plan and wrote these notes.",
-        "Change the plan for each note, then call ExitPlanMode again.",
+        "Keep each note and reply in the same Markdown plan. Follow the nitpickrs skill.",
+        "Leave a blank line before and after each discussion. Start all lines in column 1.",
+        "Use <!-- nitpickrs:open --> or <!-- nitpickrs:resolved --> on a line of its own.",
+        "Put each message on a separate line with > 💬 You · or > 🤖 Agent · at the start.",
+        "End each discussion with <!-- /nitpickrs --> on its own line.",
+        "For replacements use ~~old~~<!-- nitpickrs:delete --> new.",
+        "Call ExitPlanMode again. Keep the discussion until approval.",
         "",
     ]
     for n in notes:
@@ -41,6 +47,20 @@ def reason(notes):
         head = f'- At {place}, on "{quote}":' if quote else f"- At {place}:"
         lines.append(f"{head} {n.get('note', '')}")
     return "\n".join(lines)
+
+
+def deny(message):
+    """Return the notes or a line number that Claude can correct."""
+    json.dump(
+        {
+            "hookSpecificOutput": {
+                "hookEventName": "PreToolUse",
+                "permissionDecision": "deny",
+                "permissionDecisionReason": message,
+            }
+        },
+        sys.stdout,
+    )
 
 
 def main():
@@ -70,22 +90,15 @@ def main():
             )
         except OSError:
             return
+    if run.returncode == 1 and "invalid nitpickrs review mark" in run.stderr:
+        deny(f"Correct the review mark and call ExitPlanMode again. {run.stderr.strip()}")
+        return
     try:
         notes = json.loads(run.stdout).get("notes") or []
     except (ValueError, AttributeError):
         return
-    if not notes:
-        return
-    json.dump(
-        {
-            "hookSpecificOutput": {
-                "hookEventName": "PreToolUse",
-                "permissionDecision": "deny",
-                "permissionDecisionReason": reason(notes),
-            }
-        },
-        sys.stdout,
-    )
+    if notes:
+        deny(reason(notes))
 
 
 if __name__ == "__main__":
