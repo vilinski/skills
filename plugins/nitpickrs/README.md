@@ -4,15 +4,28 @@ A skill for Claude Code and Codex.
 With it, the agent asks the user a question, or gets the notes of the user on a markdown plan, with the program [nitpickrs](https://github.com/vilinski/nitpickrs).
 The program shows a page in the overlay of the terminal agterm or ngterm and prints the answer as compact JSON.
 
-The skill needs the program `nitpickrs` on `PATH` and a session in agterm or ngterm.
-
-To install nitpickrs, you need the Rust toolchain:
+Install nitpickrs 0.4.0 and make sure it is on `PATH`.
+Use an agterm or ngterm session for the overlay.
+The `clean` command works outside a terminal session.
 
 ```sh
 cargo install \
   --git https://github.com/vilinski/nitpickrs \
-  --tag v0.3.1
+  --tag v0.4.0 \
+  --locked
 ```
+
+## Review the same plan again
+
+The agent keeps your notes and its replies in the Markdown plan.
+Open discussions show all messages.
+Click a resolved discussion to expand it.
+Select Preview to read the plan without discussions and marked deletions.
+
+After approval, the agent runs `nitpickrs clean FILE.md` on the plan.
+The command stops if a discussion is open.
+It keeps ordinary quotations and unmarked strikethroughs.
+See the [example in the skill](skills/nitpickrs/SKILL.md#keep-the-discussion-in-the-same-file).
 
 ## Content
 
@@ -30,7 +43,8 @@ cargo install \
 The plugin has a hook on the tool `ExitPlanMode` of Claude Code.
 When Claude finishes a plan in a session of agterm or ngterm, the hook opens the plan with `nitpickrs review`.
 
-- You write notes and press Send: Claude gets the notes and changes the plan.
+- When you send notes, Claude gets the notes and changes the plan.
+- If a review mark is invalid, the hook gives Claude the line number to correct.
 - You press Send without notes, or you close the page: the normal approval of the plan goes on.
 
 The hook needs `python3`.
