@@ -4,14 +4,14 @@ A skill for Claude Code and Codex.
 With it, the agent asks the user a question, or gets the notes of the user on a markdown plan, with the program [nitpickrs](https://github.com/vilinski/nitpickrs).
 The program shows a page in the overlay of the terminal agterm or ngterm and prints the answer as compact JSON.
 
-Install nitpickrs 0.4.0 and make sure it is on `PATH`.
+Install nitpickrs 0.5.0 and make sure it is on `PATH`.
 Use an agterm or ngterm session for the overlay.
 The `clean` command works outside a terminal session.
 
 ```sh
 cargo install \
   --git https://github.com/vilinski/nitpickrs \
-  --tag v0.4.0 \
+  --tag v0.5.0 \
   --locked
 ```
 

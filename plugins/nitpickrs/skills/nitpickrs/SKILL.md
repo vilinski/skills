@@ -11,12 +11,12 @@ The `clean` command works outside a terminal session.
 
 Check that `nitpickrs --help` lists `clean` before you use review marks.
 If the program or command is missing, stop before you edit the plan.
-Show the user how to install nitpickrs 0.4.0.
+Show the user how to install nitpickrs 0.5.0.
 
 ```sh
 cargo install \
   --git https://github.com/vilinski/nitpickrs \
-  --tag v0.4.0 \
+  --tag v0.5.0 \
   --locked
 ```
 
