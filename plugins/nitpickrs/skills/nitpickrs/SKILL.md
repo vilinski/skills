@@ -11,12 +11,12 @@ The `clean` command works outside a terminal session.
 
 Check that `nitpickrs --help` lists `clean` before you use review marks.
 If the program or command is missing, stop before you edit the plan.
-Show the user how to install nitpickrs 0.4.0.
+Show the user how to install nitpickrs 0.5.0.
 
 ```sh
 cargo install \
   --git https://github.com/vilinski/nitpickrs \
-  --tag v0.4.0 \
+  --tag v0.5.0 \
   --locked
 ```
 
@@ -61,6 +61,10 @@ The command leaves the plan intact.
 
 1. For each note, use `at` and `quote` to find the passage before you edit it.
    For a diagram, include the node or edge label in the discussion.
+   An `at` that ends with `d` and a number, for example `h2:Storage/d1`, is a reply to a discussion.
+   Count the discussions below that heading from the top, and check `quote`, the start of its messages.
+   Find all these discussions before you add a new one, because a new one changes the numbers.
+   Append the reply to that discussion. Do not start a second one.
 2. Write the user's words and your reply after the paragraph, list, table or diagram.
    Use the user's language.
    Leave a blank line before and after each discussion.
@@ -93,7 +97,8 @@ Keep backups for 30 days.
 4. Keep a discussion `open` while it needs an answer, a decision or a change.
    Append replies before `<!-- /nitpickrs -->`.
    Use `resolved` only after you answer the question or make the change.
-   Reopen the discussion if the user follows up.
+   The last message of a resolved discussion must be yours, or cleanup stops.
+   Reopen the discussion if the user replies, until you answer.
 5. Run `nitpickrs review FILE.md` again.
    Open discussions show all messages.
    Resolved discussions start folded.
@@ -126,7 +131,7 @@ If not, set the longest limit that your shell call permits.
 | Exit code | Output | Meaning |
 |---|---|---|
 | 0 | `{"status":"answered","a":{"q1":["redis"],"note":"..."}}` | The answer to `ask`. `q1` has the ids of the selected options and can be empty. `note` is optional. |
-| 0 | `{"status":"reviewed","notes":[{"at":"h2:Rollout/p3","quote":"switch DNS","note":"who owns this?"}]}` | The notes of `review`. `at` is the block: the heading, then the type and number of the block below it. `quote` is the selected text, when there is one. In a diagram, `at` is the node or the edge, for example `diagram1/node:plan`. |
+| 0 | `{"status":"reviewed","notes":[{"at":"h2:Rollout/p3","quote":"switch DNS","note":"who owns this?"}]}` | The notes of `review`. `at` is the block: the heading, then the type and number of the block below it. `quote` is the selected text, when there is one. In a diagram, `at` is the node or the edge, for example `diagram1/node:plan`. For a reply, `at` is the discussion, for example `h2:Storage/d1`. |
 | 0 | `{"status":"cleaned"}` | The plan has no review marks left. |
 | 2 | `{"status":"dismissed"}` | The user closed the page. Do not ask the same thing again at once. |
 | 4 | `{"status":"timeout"}` | No answer in time. `review` adds the notes that the user wrote until then. |
