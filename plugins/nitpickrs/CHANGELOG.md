@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/vilinski/skills/compare/nitpickrs-v0.3.0...nitpickrs-v0.4.0) (2026-12-31)
+
+
+### Features
+
+* **nitpickrs:** handle replies in a discussion with nitpickrs v0.5.0 ([#37](https://github.com/vilinski/skills/issues/37)) ([65c2f34](https://github.com/vilinski/skills/commit/65c2f349f8f8ee8a4b56dcc82cd099d07b274a9e))
+
 ## [0.3.0](https://github.com/vilinski/skills/compare/nitpickrs-v0.2.2...nitpickrs-v0.3.0) (2026-12-31)
 
 
