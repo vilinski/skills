@@ -20,10 +20,11 @@ cargo install \
 The agent keeps your notes and its replies in the Markdown plan.
 Open discussions show all messages.
 Click a resolved discussion to expand it.
+Click Reply in a discussion to answer the agent there.
 Select Preview to read the plan without discussions and marked deletions.
 
 After approval, the agent runs `nitpickrs clean FILE.md` on the plan.
-The command stops if a discussion is open.
+The command stops if a discussion is open, or if a resolved discussion does not end with a reply of the agent.
 It keeps ordinary quotations and unmarked strikethroughs.
 See the [example in the skill](skills/nitpickrs/SKILL.md#keep-the-discussion-in-the-same-file).
 
