@@ -20,6 +20,16 @@ The section "Your session" at the end names your worktree, your branch, the main
   Name the change in the pull request.
   The task names the other workers.
 - Do not commit large binary files, for example images, videos or archives, without the OK of the owner.
+  Keep screenshots in a folder that git ignores.
+- Do not control the desktop with synthetic input: no synthetic clicks or keys, for example with CGEvent or `osascript`, and no picture of the full screen.
+  Synthetic input can go into other windows of the owner.
+  Check the behaviour with tests.
+  If you need a picture, capture only the window of your test instance, by its window id, without a click.
+- Other workers use the same computer.
+  Run only 1 heavy build or test run at a time.
+  If a test that measures time fails, run it again alone before you call it broken.
+- Send the output of a long command, for example a build, to a file.
+  Read only the exit code and the last lines.
 
 ## Workflow
 
@@ -29,6 +39,8 @@ The section "Your session" at the end names your worktree, your branch, the main
    Commit in small steps on your branch.
 3. Run the gate of the project: the test and lint commands from `AGENTS.md` or from the README.
    If the project names no commands, use the commands of its build files, and name them in the pull request.
+   Before you say that the CI failed, read the reason with `gh pr checks` or `glab ci status`.
+   A message about payment or a usage quota is not a failure of the code.
 4. Choose the review profile:
    - `comprehensive` when the change is big or risky.
      Big is more than 500 changed lines or more than 10 changed files.
@@ -47,6 +59,7 @@ The section "Your session" at the end names your worktree, your branch, the main
      Then run the next round with the profile `focused`, until a round is clean.
    - A round counts only when the Codex peer completed it.
      If Codex is at its usage limit, wait for it.
+     To learn the time of the reset, run `codex exec --skip-git-repo-check "Reply with the single word ok"` in an empty directory.
      Do not replace it with a review by Claude only.
    - If the default branch moved, merge it into your branch.
      Do not rebase.
@@ -57,6 +70,8 @@ The section "Your session" at the end names your worktree, your branch, the main
 8. Report to the orchestrator.
    Give the number of the pull request, what is done, what is left, and each decision for the owner.
    Also report when you are blocked or need a decision.
+   For a change in the UI, give the exact steps to each changed state: the build command, the start command with its own state directories, and what to click.
+   The orchestrator uses these steps for the pictures for the owner.
    After the report, do not wait and do not poll.
 
 Send each report with the report command from the section "Your session".
