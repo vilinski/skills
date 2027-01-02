@@ -1,4 +1,7 @@
 {
+  "modules": [
+    "./register.tsx"
+  ],
   "hooks": {
     "PreToolUse": [
       {
@@ -10,7 +13,7 @@
             "args": [
               "${CLAUDE_PLUGIN_ROOT}/hooks/review_plan.py"
             ],
-            "timeout": 3600
+            "timeout": 86400
           }
         ]
       }
