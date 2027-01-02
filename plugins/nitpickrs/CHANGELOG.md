@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/vilinski/skills/compare/nitpickrs-v0.4.0...nitpickrs-v0.5.0) (2027-01-02)
+
+
+### Features
+
+* **nitpickrs:** review a plan as a live conversation with nitpickrs v0.6.0 ([#39](https://github.com/vilinski/skills/issues/39)) ([85b4359](https://github.com/vilinski/skills/commit/85b4359d715eaae011906e9218a1ee5fccef270c))
+
 ## [0.4.0](https://github.com/vilinski/skills/compare/nitpickrs-v0.3.0...nitpickrs-v0.4.0) (2026-12-31)
 
 
